@@ -52,6 +52,9 @@ class CodeGraphRows:
     # the architecture inputs (architecture.architecture_inputs), their fingerprint and the sections the scan computed
     # from them: a reader recomputes the sections from the index's import edges unless the fingerprint still matches
     architecture: dict = field(default_factory=dict)
+    # reference edges (inherits, type_ref, value_ref): totals by kind and per extractor language (sites looked at, refs,
+    # external, unresolved), kept apart from the call summary so nothing that reads calls changes
+    ref_summary: dict = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
